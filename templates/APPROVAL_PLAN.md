@@ -1,0 +1,19 @@
+# Proposed local AI installation — approval plan
+
+> Save as `installation/APPROVAL_PLAN.md` before the **first** approval request. Explain the decision to a nontechnical user; retain the exact technical scope here. **Proposal, not consent** until the user expressly approves it.
+
+- **Recommended exact model/checkpoint:** TO_VERIFY
+- **Why this is the one recommended option:** TO_VERIFY
+- **Main practical limitation/uncertainty:** TO_VERIFY
+- **Main model artifact (Hugging Face URL, revision, quantization, size):** TO_VERIFY
+- **Expected download total and storage needed:** TO_VERIFY
+- **Companion accelerator(s) considered (asset URL/build/size and whether included):** TO_VERIFY
+- **Selected or optional runtime/build and reason:** TO_VERIFY
+- **Detected coding harness / how model will appear:** TO_VERIFY
+- **System changes:** Paths/config keys to be added or edited, owned services, backups; preserve defaults
+- **Tests in scope:** Ordinary-project integration, safe tuning, real compaction, Sokoban, report
+- **Expected memory/speed limitations:** TO_VERIFY
+- **Permission/paid/shared/managed-device issues:** TO_VERIFY
+- **Action awaiting approval:** Exact requested scope; do not download or change system until approved
+- **Approval received (timestamp and exact user approval):** NONE
+- **Material changes after approval:** Require a new narrowly scoped approval before executing
