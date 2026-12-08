@@ -1,3 +1,20 @@
+# v36 → v37: lessons from a complete run
+
+1. **New "Field-tested rules" section in `SKILL.md`**, covering:
+   - narrow config reads (no credential dumps);
+   - recording the hard OS/GPU memory limits;
+   - channel + minimum version in plans;
+   - probing thinking levels and the high-effort output-starvation risk on build requests;
+   - memory accounting (verbose breakdown, draft contexts, resident vs mapped tensors, swap trend, host-cache sizing);
+   - comparisons that rarely pay off;
+   - handoff additions: unused artifacts, project folder, servers the model leaves running, idle GPU release, session-analysis recipe, and the same record-keeping after handoff.
+2. **Context sizing changed from "64K preferred, 128K stretch" to a ceiling search.** `references/optimization.md` now treats ~64K/~32K as starting profiles. Test 3 defines a same-input check, step-up fill and stress tests, pass criteria and KV-precision rules, and the largest passing window is adopted. Output-cap guidance now says to raise O when reasoning-only `length` finishes occur.
+3. **Contradictions resolved:**
+   - The fixed 64K/128K defaults conflicted with the new rule to step up to the largest safe window.
+   - The new rule allowed skipping a compaction re-run after a limit change, which test 6 forbids. A re-run is now required, or compaction is UNVERIFIED and ordinary-project behavior PARTIAL.
+   - "Apple Silicon" wording conflicted with the no-processor-assumption goal.
+   - Discovery screened memory only at 16–32K input; it now also considers the largest plausible window.
+
 # v35 → v36: structural refactor
 
 **Purpose:** Fix the observed problem where an agent read a long monolithic instruction file, performed a few inspection/search calls, and stopped with a progress update but no model recommendation or approval request. The direct cause of that run is not proven; this revision addresses the missing execution/phase-stop contract without attributing it to a particular model or context exhaustion.
