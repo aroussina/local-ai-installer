@@ -1,19 +1,25 @@
-# v36 → v37: lessons from a complete run
+# v36 → v37: lessons from a complete run, placed where they apply
 
-1. **New "Field-tested rules" section in `SKILL.md`**, covering:
-   - narrow config reads (no credential dumps);
-   - recording the hard OS/GPU memory limits;
-   - channel + minimum version in plans;
-   - probing thinking levels and the high-effort output-starvation risk on build requests;
-   - memory accounting (verbose breakdown, draft contexts, resident vs mapped tensors, swap trend, host-cache sizing);
-   - comparisons that rarely pay off;
-   - handoff additions: unused artifacts, project folder, servers the model leaves running, idle GPU release, session-analysis recipe, and the same record-keeping after handoff.
+1. **Lessons added to the phase references** (no separate lessons section):
+   - `references/operations.md`: narrow config reads (no credential dumps); mlock is no way around OS memory limits; changes after handoff follow the same discipline and time ledger.
+   - `references/discovery.md`: record the OS wired limit and GPU working set at inspection; name runtimes by channel and minimum version.
+   - `references/installation.md`: record the exact installed build; probe the supported thinking/effort levels before exposing harness entries.
+   - `references/optimization.md`:
+     - benchmark hygiene (separate output files, compaction detection from session exports);
+     - larger-quantization caution;
+     - parallel-slot caution;
+     - verbose memory breakdown including draft contexts and compute buffers;
+     - resident vs mapped tensors;
+     - large one-shot build test for high-effort output starvation;
+     - compaction re-run after any C/I/O change;
+     - swap-trend judgement and host-cache sizing.
+   - `references/handoff.md`: which thinking entry to use for what; usage notes (project folder, servers the model leaves running, idle GPU release); offer to delete unused artifacts with confirmation.
+   - `references/acceptance.md`: sources for analyzing later user sessions.
 2. **Context sizing changed from "64K preferred, 128K stretch" to a ceiling search.** `references/optimization.md` now treats ~64K/~32K as starting profiles. Test 3 defines a same-input check, step-up fill and stress tests, pass criteria and KV-precision rules, and the largest passing window is adopted. Output-cap guidance now says to raise O when reasoning-only `length` finishes occur.
 3. **Contradictions resolved:**
-   - The fixed 64K/128K defaults conflicted with the new rule to step up to the largest safe window.
-   - The new rule allowed skipping a compaction re-run after a limit change, which test 6 forbids. A re-run is now required, or compaction is UNVERIFIED and ordinary-project behavior PARTIAL.
-   - "Apple Silicon" wording conflicted with the no-processor-assumption goal.
-   - Discovery screened memory only at 16–32K input; it now also considers the largest plausible window.
+   - Removed the fixed 64K/128K defaults.
+   - A compaction re-run is required after limit changes (otherwise UNVERIFIED/PARTIAL).
+   - Discovery memory screening now also considers the largest plausible window.
 
 # v35 → v36: structural refactor
 
