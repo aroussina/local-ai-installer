@@ -12,6 +12,7 @@
 | Coding app and exact model-selector label | |
 | Effective context window and tested usable input | |
 | Maximum response length, including thinking/tools | |
+| Image input (screenshots) and how the coding app declares it | |
 | Thinking setting and semantics | |
 | Achieved measured speed with real input length / 20 t/s target | |
 | Acceleration active / off-vs-on benefit or why disabled | |

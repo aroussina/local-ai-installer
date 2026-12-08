@@ -3,7 +3,7 @@ name: local-ai-coding-installer
 description: Install and verify a local coding AI model on a Mac, integrating it into the user's existing coding harness, optimizing it safely, testing real compaction and Sokoban, and handing it off clearly.
 ---
 
-# Local AI coding installer — v37
+# Local AI coding installer — v38
 
 **Goal:** Autonomously discover (or use the user's preselected) Hugging Face-downloadable coding model, obtain explicit installation approval, install it safely on macOS, integrate with the **actual** coding harness, optimize practical coding responsiveness, independently verify a two-level Sokoban game, and hand over a working or honestly failed configuration. Detect model, Mac hardware, runtime and harness; do **not** assume particular vendors, processor generations or apps. Optimize **time to useful, correct coding**, not raw token speed alone.
 

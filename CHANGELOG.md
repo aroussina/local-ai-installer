@@ -1,3 +1,17 @@
+# v37 → v38: image input and reply-limit scaling
+
+Found after handoff, when the user built a larger browser game with the installed model.
+- The session ended with a server error because the model read a screenshot and the harness sent the image to a text-only server.
+- The model also hit the 16K reply limit twice at the default high thinking level. The context had grown to 128K, but the reply limit had stayed at its starting size.
+
+1. **Image input is now researched, offered and declared.**
+   - `references/discovery.md`: the ledger and finalist table record input types. A new image-input audit checks the model card and the conversion's file list for a vision companion file (for example `mmproj-*.gguf`). The approval request asks the user, with a recommendation, whether they want image support.
+   - `references/installation.md`: new step 6. The harness entry must declare exactly the input types the server accepts. A real image read through the harness is a gate: the model describes the image, or the harness refuses it with a message and the session continues.
+   - `references/optimization.md`: the memory breakdown counts the vision companion; the Generation category lists declared input types.
+   - `references/handoff.md` and templates: an Images row in the snapshot, the approval plan and the chat handoff.
+2. **The reply limit now scales with the context window.** `references/optimization.md` says to rescale O to about C/4 after the ceiling search (32K at 128K). O is capped by the model's maximum output and any harness clamp, and is never below 1.5× the longest output seen at the default effort. It goes below C/4, never under C/8, only when the harness reserves O out of usable input and the default-effort build fits well inside.
+3. **The large build test now runs at the harness's default thinking effort** on the final C and O, using a fixture sized like a real small application. If the default cannot finish, raise O or make a lower-effort entry the default where the harness supports it; handoff advice alone is not enough.
+
 # v36 → v37: lessons from a complete run, placed where they apply
 
 1. **Lessons added to the phase references** (no separate lessons section):
