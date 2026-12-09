@@ -19,6 +19,7 @@ Basis for each range: [closest measurement or extrapolation; hardware, compresse
 - **Main model artifact (Hugging Face URL, revision, quantization, size):** TO_VERIFY
 - **Expected download total and storage needed:** TO_VERIFY
 - **Companion accelerator(s) considered (asset URL/build/size and whether included):** TO_VERIFY
+- **Image input (supported natively / via companion file URL, revision, size / not supported; user's choice):** TO_VERIFY
 - **Selected or optional runtime/build and reason:** TO_VERIFY
 - **Detected coding harness / how model will appear:** TO_VERIFY
 - **System changes:** Paths/config keys to be added or edited, owned services, backups; preserve defaults

@@ -7,6 +7,7 @@
 - **Model:** [developer/checkpoint, original release date or uncertainty, installed compressed version]
 - **Context window:** [total and practical input; shared by code, conversation and reply]
 - **Maximum reply:** [per-response ceiling, including thinking and tool instructions]
+- **Images:** [whether this setup accepts screenshots, and what happens if text-only]
 - **Thinking:** [Use LEVEL for everyday coding: checked result and time versus alternative. Active automatically or select HOW. If fixed/unsupported or provisional, say so.]
 - **Generation speed:** [measured output tokens/s on this Mac, actual input length, 20 t/s target; or UNVERIFIED]
 - **Acceleration:** [active method and measured benefit over plain generation, or limitation]
@@ -23,6 +24,7 @@
 | Coding app and exact model-selector label | |
 | Effective context window and tested usable input | |
 | Maximum response length, including thinking/tools | |
+| Image input (screenshots) and how the coding app declares it | |
 | Recommended everyday thinking level | [Level, measured reason, active default or exact manual selector; limitation if not comparable] |
 | Achieved measured speed with real input length / 20 t/s target | |
 | Acceleration active / off-vs-on benefit or why disabled | |
