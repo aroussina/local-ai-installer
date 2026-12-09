@@ -1,6 +1,6 @@
 # Phase 2: install and integrate with the detected coding harness
 
-Read only after approval of the concrete download/install scope. Operate on macOS without assuming a particular Mac processor, model family, runtime or coding harness. Do not silently substitute a different model, quantization or download. On managed/work devices, respect organizational policies and never bypass controls.
+Read only after approval of the concrete download/install scope, including the quantization in the latest plan. A checkpoint choice alone does not open this phase. Operate on macOS without assuming a particular Mac processor, model family, runtime or coding harness. Do not silently substitute a different model, quantization or download. On managed/work devices, respect organizational policies and never bypass controls.
 
 **Exit condition:** Verify the model in the harness's normal selection UI or supported interface, complete real local tool calls in a fresh and existing project, verify that the declared input types match the server (step 6), and record safety/integration results. A backend health check alone is not enough. After registration, continue immediately to Phase 3 without waiting for another user message unless a material permission or safety blocker requires it.
 

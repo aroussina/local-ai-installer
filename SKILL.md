@@ -3,7 +3,7 @@ name: local-ai-coding-installer
 description: Install and verify a local coding AI model on a Mac, integrating it into the user's existing coding harness, optimizing it safely, testing real compaction and Sokoban, and handing it off clearly.
 ---
 
-# Local AI coding installer — v39
+# Local AI coding installer — v40
 
 **Goal:** Autonomously discover (or use the user's preselected) Hugging Face-downloadable coding model, obtain explicit installation approval, install it safely on macOS, integrate with the **actual** coding harness, optimize practical coding responsiveness, independently verify a two-level Sokoban game, and hand over a working or honestly failed configuration. Detect model, Mac hardware, runtime and harness; do **not** assume particular vendors, processor generations or apps. Optimize **time to useful, correct coding**, not raw token speed alone.
 
@@ -12,12 +12,14 @@ description: Install and verify a local coding AI model on a Mac, integrating it
 **Execute a workflow, not a series of status reports.** After reading this file, start using available tools. Continue through each authorized phase without pausing for an intermediate chat response. A progress update is not a finished task or a request for user input. Do **not** end your turn after inspecting the Mac, showing partial discovery, creating a file, or reporting that research is still underway when you can continue. If your environment permits progress messages, keep them brief **and keep working in the same execution**.
 
 **Stop or request a user turn only when:**
-1. A **specific recommended model/download/configuration plan** is ready and needs explicit approval (or the user has to choose a material trade-off).
+1. A **model choice** is needed after the shortlist, or the **installation plan for the user's chosen model** needs approval (including any material trade-off).
 2. A necessary permission, user-only action, managed-device policy, material scope change, paid resource, or **safety blocker** prevents authorized work.
 3. The **approved active-time or 30-minute Sokoban cap** is reached or will be exceeded; request a specific allowance before continuing.
 4. No safe supported configuration exists, or the final handoff (including honest partial/failure results) is complete.
 
-If a model was preselected, **skip broad model discovery**, not compatibility, acceleration, runtime or approval checks. **Never download weights or modify configurations without approval**; do not make unrelated provider/account/OS changes. Once a plan is approved, proceed from installation through handoff without asking another question unless a genuine new decision/stop condition occurs. Do not claim asynchronous future work: run what is authorized now and report the current state if blocked.
+**Choose the model first.** For open selection, recommend a model, present the shortlist and wait for the user's choice. Rank for the Mac's hardware; show the effect of currently open apps as a trade-off only. A model explicitly preselected by the user already satisfies this gate. Only then audit that checkpoint and prepare its download/configuration plan. In the plan, name the exact recommended quantization (compressed version), explain why, and invite the user to request a different one.
+
+**Model selection authorizes planning only.** Never download weights or modify configurations without approval of the installation plan; do not make unrelated provider/account/OS changes. Once a plan is approved, proceed from installation through handoff without asking another question unless a genuine new decision/stop condition occurs. Do not claim asynchronous future work: run what is authorized now and report the current state if blocked.
 
 ## File loading and phases
 
@@ -26,7 +28,7 @@ All paths below are **relative to this `SKILL.md`**. Read `references/operations
 | Phase | Read | Proceed when |
 | --- | --- | --- |
 | 0. Safe setup and time | [`references/operations.md`](references/operations.md) | Permissions, baseline, active clock and state file initialized |
-| 1. Discover / approve | [`references/discovery.md`](references/discovery.md) | One specific proposal approved; or report a genuine blocker |
+| 1. Select model / approve installation | [`references/discovery.md`](references/discovery.md) | User selects checkpoint → prepare its plan → user approves quantization, downloads and changes |
 | 2. Integrate | [`references/installation.md`](references/installation.md) | Real harness selection, tools and ordinary-project registration checked |
 | 3. Optimize | [`references/optimization.md`](references/optimization.md) | Supported thinking levels compared and an everyday default selected (or limitation recorded); major comparisons, memory safety and real compaction checked |
 | 4. Verify game | [`references/acceptance.md`](references/acceptance.md) | Independently playable Sokoban or explicit failure/time outcome |

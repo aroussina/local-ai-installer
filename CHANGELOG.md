@@ -1,3 +1,9 @@
+# v39 → v40: choose the model before planning its installation
+
+- Shortlist first; audit downloads and runtime details only for the checkpoint the user selects. A preselection skips the shortlist.
+- Rank against hardware capacity. Show open apps as a conditional trade-off and recheck actual memory pressure before loading.
+- Name and explain the recommended quantization in the installation request. Users can approve it or change precision without repeating model discovery.
+
 # v38 → v39: memory fit, shortlist estimates and tested thinking defaults
 
 - Compare supported thinking levels on matched coding tasks; distinguish first-pass quality, repair time and output-limit failures.

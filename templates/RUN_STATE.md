@@ -8,11 +8,11 @@
 - Last VERIFIED gate / evidence: NONE
 - **Next concrete tool action:** Read operations rules; inspect machine and installed harness
 - Blocker / next user decision: NONE
-- Preselected model (if any): NONE
+- Model selection (checkpoint, user's wording/time or preselection): NOT_SELECTED
 - Selected checkpoint and artifact: UNSELECTED
 - Runtime / build and actual harness / version: UNVERIFIED
 - Approved scope (exact model, weights, runtime, accelerators, paths, actions): NONE
-- Approval status and timestamp: NOT_REQUESTED
+- Installation approval (quantization, scope, user's wording/time): NOT_REQUESTED
 - Config now in effect (model, C/I/O/T, cache, acceleration): UNVERIFIED
 - Owned services and current state: NONE
 
@@ -33,8 +33,9 @@
 
 | Gate | Status | Evidence / next required action |
 | --- | --- | --- |
-| Discovery and exact approval plan | UNVERIFIED | |
-| Scoped approval received | BLOCKED | |
+| User chose a model (or explicitly preselected it) | UNVERIFIED | WAITING_FOR_MODEL_SELECTION when shortlist presented |
+| Installation plan for that checkpoint and quantization | UNVERIFIED | WAITING_FOR_INSTALL_APPROVAL when plan presented |
+| Scoped installation approval received | BLOCKED | |
 | Safe weights and runtime installed | UNVERIFIED | |
 | Persistent harness model selection | UNVERIFIED | |
 | Ordinary-project inheritance | UNVERIFIED | |

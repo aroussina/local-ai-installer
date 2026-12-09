@@ -2,7 +2,7 @@
 
 Local AI Installer is a **Mac-only** skill that helps you run a coding model locally in the coding agent you already use.
 
-The skill installs and tunes **one model per run**. It checks your Mac’s memory and disk space, asks for approval before downloading the model, then tests settings against real coding tasks. It can compare settings for that model, but it does not install and benchmark multiple models to find the best one for your hardware.
+The skill installs and tunes **one model per run**. First you choose a model from a hardware-based shortlist, or name one up front. Open apps are shown as a memory trade-off; you decide what else to keep running. Only after your choice does the skill prepare a download plan. It names the recommended quantization (compressed version), explains why, and lets you change it before approving installation. It then tests the approved model on real coding tasks.
 
 The skill is intended for system-wide installation. That part is still in development. This repository contains the [skill definition](SKILL.md), its [phase guides](references/), and the [blank templates](templates/) used to record installation and test results.
 
