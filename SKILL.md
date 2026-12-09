@@ -3,7 +3,7 @@ name: local-ai-coding-installer
 description: Install and verify a local coding AI model on a Mac, integrating it into the user's existing coding harness, optimizing it safely, testing real compaction and Sokoban, and handing it off clearly.
 ---
 
-# Local AI coding installer — v37
+# Local AI coding installer — v39
 
 **Goal:** Autonomously discover (or use the user's preselected) Hugging Face-downloadable coding model, obtain explicit installation approval, install it safely on macOS, integrate with the **actual** coding harness, optimize practical coding responsiveness, independently verify a two-level Sokoban game, and hand over a working or honestly failed configuration. Detect model, Mac hardware, runtime and harness; do **not** assume particular vendors, processor generations or apps. Optimize **time to useful, correct coding**, not raw token speed alone.
 
@@ -28,9 +28,9 @@ All paths below are **relative to this `SKILL.md`**. Read `references/operations
 | 0. Safe setup and time | [`references/operations.md`](references/operations.md) | Permissions, baseline, active clock and state file initialized |
 | 1. Discover / approve | [`references/discovery.md`](references/discovery.md) | One specific proposal approved; or report a genuine blocker |
 | 2. Integrate | [`references/installation.md`](references/installation.md) | Real harness selection, tools and ordinary-project registration checked |
-| 3. Optimize | [`references/optimization.md`](references/optimization.md) | Major comparisons, memory safety and real compaction; completion challenge recorded |
+| 3. Optimize | [`references/optimization.md`](references/optimization.md) | Supported thinking levels compared and an everyday default selected (or limitation recorded); major comparisons, memory safety and real compaction checked |
 | 4. Verify game | [`references/acceptance.md`](references/acceptance.md) | Independently playable Sokoban or explicit failure/time outcome |
-| 5. Handoff | [`references/handoff.md`](references/handoff.md) | Human overview, full evidence, commands and truthful statuses delivered |
+| 5. Handoff | [`references/handoff.md`](references/handoff.md) | Human overview with recommended thinking default and reason, full evidence, commands and truthful statuses delivered |
 
 **Important dependency:** Keep 40 minutes of the **180-minute active-work ceiling** for final Sokoban (up to 30) and handoff (up to 10). Download and genuine idle waiting are excluded as specified in `references/operations.md`. A successful installation does not imply a capable coding model or a passed game. Do not silently continue past an approved cap.
 

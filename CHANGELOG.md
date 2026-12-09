@@ -1,3 +1,14 @@
+# v38 → v39: choose a tested thinking default
+
+- Compare supported thinking levels on matched coding tasks; distinguish first-pass quality, repair time and output-limit failures.
+- Verify the selected model-specific default in ordinary use and recommend it with measured evidence in both the written and chat handoffs.
+
+# v37 → v38: memory fit, shortlist estimates and chat handoff
+
+- Compare resident weights and touched lookup-table pages across quality tiers; verify lazy SSD reads in the chosen backend and check residency during real coding.
+- Give each shortlisted model an estimated output tokens/s range for the user's Mac, with its basis and uncertainty.
+- Use labelled bullets for the main settings in the chat handoff; keep the written report's snapshot table.
+
 # v36 → v37: lessons from a complete run, placed where they apply
 
 1. **Lessons added to the phase references** (no separate lessons section):
