@@ -1,6 +1,6 @@
 # Installation issues — append-only
 
-> Save as `installation/INSTALLATION_ISSUES.md` at start. Append evidence as issues occur. Do not overwrite or erase earlier failures when later retests pass. Never include credentials or private prompts.
+> Save as `<run_dir>/INSTALLATION_ISSUES.md` at start. Append evidence; preserve prior failures and run identity. Never include credentials or private prompts.
 
 ## [timestamp] — [short symptom]
 

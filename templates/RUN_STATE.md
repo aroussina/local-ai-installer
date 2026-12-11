@@ -1,8 +1,14 @@
 # Local AI installer — run state
 
-> Create this file as `installation/RUN_STATE.md` at run start. Update at each phase transition, material choice, approval, budget checkpoint, and agent compaction/recovery. **Placeholders are not evidence of completed actions.**
+> Create as `<run_dir>/RUN_STATE.md` after resolving run identity/ownership. Update at phase transitions, material decisions, approval, budget checkpoints and recovery. Placeholders are not evidence.
 
 - Run started (local timestamp): NOT_STARTED
+- Skill version used for current policy decisions: v47
+- Run ID / absolute workspace / absolute run directory: TO_RESOLVE
+- Owner identity / nonce / acquired / last independently verified: NOT_OWNED
+- Workspace lock / account-resource locks / conflicts: NONE
+- Run mode: NEW / EXPLICIT_RESUME (record evidence; do not infer another run's approval)
+- Prior evidence reused and provenance / approved scope imported: NONE (new runs do not import approval)
 - Phase: 0 — safe inspection
 - Phase reference to load: references/operations.md
 - Last VERIFIED gate / evidence: NONE
@@ -10,9 +16,16 @@
 - Blocker / next user decision: NONE
 - Model selection (checkpoint, user's wording/time or preselection): NOT_SELECTED
 - Selected checkpoint and artifact: UNSELECTED
+- Discovery speed evidence class / source input lengths / forecast: NOT_ASSESSED (SUPPORTED / PLAUSIBLE / BELOW TARGET / UNKNOWN; no exact two-point proof required)
+- Coding-quality source comparison / verdict: NOT_ASSESSED (official SWE-bench first; Terminal-Bench and original-report fallbacks; record comparable or unresolved)
+- Open-selection shortlist completion: target=5 distinct checkpoints; presented=NOT_STARTED; completion pass/evidence or specific shortage/budget exception=NONE (preselection: NOT_APPLICABLE)
+- Exception request / disclosed speed-quality uncertainty / installation approval: NONE
+- Final-profile measured speed by actual input length / coverage: UNVERIFIED (≥20 target result per tested length, not inferred from discovery)
 - Runtime / build and actual harness / version: UNVERIFIED
 - Approved scope (exact model, weights, runtime, accelerators, paths, actions): NONE
 - Installation approval (quantization, scope, user's wording/time): NOT_REQUESTED
+- Approved plan revision / immutable manifest snapshot / SHA-256: NONE
+- Runtime policy: NOT_APPROVED (pinned or explicitly bounded channel/source/version/change scope)
 - Config now in effect (model, C/I/O/T, cache, acceleration): UNVERIFIED
 - Owned services and current state: NONE
 
@@ -22,8 +35,18 @@
 - Overall active time consumed: 0 min (verify before changing)
 - Remaining active allowance: 180 min
 - Discovery active time: 0 / 20 min maximum
+- Allocated shortlist boundary / reserved audit allowance: TO_PLAN (preserve at least five minutes initially)
+- Time to shortlist, including inspection/writing: NOT_STARTED (target 5–7 active min)
+- Chosen-artifact audit/plan active time: NOT_STARTED (target 3–5 additional min; same combined 20-min ceiling)
+- Research target overrun cause, if any: NONE (retrieval / necessary audit / documentation; brief evidence)
 - Sokoban active time: NOT_STARTED / 30 min maximum
 - Reserve for Sokoban + handoff: 40 min
+- Core evaluation plan / estimated remaining cost / protected boundary: NOT_STARTED
+- Optional exploration allowance / selected experiments / explicit additional comparisons: NONE
+- Memory policy: TO_DECLARE (topology, metrics/units, byte margins, interval/window, sustained thresholds and reasons)
+- Effective context arithmetic: TO_VERIFY (C, O, I if present, extra reserve, U, real compaction threshold; no double counting)
+- Required larger-context comparison / reserved test and revalidation cost: NOT_PLANNED (baseline/candidate C/O/I/R_extra/U and operating input budgets; derive next meaningful working-input step, including fixed/managed windows)
+- Context coverage / selection: UNVERIFIED (configured windows versus actual tested input; selected profile and reason; exact exception/blocker and source if no larger trial)
 - Download-only intervals excluded: NONE
 - Genuine idle/approval-wait intervals excluded: NONE
 - Concurrent activity accounting: not yet applicable
@@ -39,14 +62,17 @@
 | Safe weights and runtime installed | UNVERIFIED | |
 | Persistent harness model selection | UNVERIFIED | |
 | Ordinary-project inheritance | UNVERIFIED | |
-| Optimization completion challenge | UNVERIFIED | |
+| Core optimization coverage | UNVERIFIED | Coverage is separate from task/candidate success |
+| Larger-context comparison or evidence-backed exception | UNVERIFIED | Initial success does not waive the comparison; unrun blocked/budget-limited checks keep core coverage PARTIAL |
+| Optional exploration / completion review | UNVERIFIED | No claim of absolute optimum or maximum context |
 | Genuine automatic compaction and continuation | UNVERIFIED | |
 | Sokoban functionality | UNVERIFIED | |
 | Sokoban within active-time cap | UNVERIFIED | |
+| Phase 4 served artifact / URL / reset / ownership / launch timestamp | UNVERIFIED | Same game clock includes any relaunch during handoff |
 | Final handoff | UNVERIFIED | |
 
 ## After compaction/interruption
 
 1. Read this state and the *current* phase reference from the skill folder.
-2. Read `installation/DECISION_RECORD.md` if it exists.
-3. Verify current tool/service/approval state if stale. Resume the **next authorized action**, not an already completed phase. Do not claim background work continued unless independently verified.
+2. Read `<run_dir>/DECISION_RECORD.md` if it exists.
+3. Verify owner/lock, run/plan approval, artifact revision and service state. Resume only this run's next authorized action. A new conversation/run does not automatically inherit approval.

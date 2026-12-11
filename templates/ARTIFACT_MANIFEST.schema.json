@@ -1,0 +1,189 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Local coding installer artifact manifest",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schema_version", "run_id", "plan_revision", "manifest_revision", "created_at", "destination_roots", "artifacts", "runtime_policies", "totals"],
+  "properties": {
+    "schema_version": {"const": 1},
+    "run_id": {"type": "string", "minLength": 1},
+    "plan_revision": {"type": "integer", "minimum": 1},
+    "manifest_revision": {"type": "integer", "minimum": 1},
+    "created_at": {"type": "string", "format": "date-time"},
+    "destination_roots": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["id", "absolute_path"],
+        "properties": {
+          "id": {"type": "string", "minLength": 1},
+          "absolute_path": {"type": "string", "pattern": "^/"}
+        }
+      }
+    },
+    "artifacts": {
+      "type": "array",
+      "minItems": 1,
+      "items": {"$ref": "#/$defs/artifact"}
+    },
+    "runtime_policies": {
+      "type": "array",
+      "items": {"$ref": "#/$defs/runtime_policy"}
+    },
+    "totals": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["required_download_bytes", "maximum_artifact_download_bytes", "network_cap_bytes", "estimated_working_storage_bytes", "working_storage_cap_bytes"],
+      "properties": {
+        "required_download_bytes": {"type": "integer", "minimum": 0},
+        "maximum_artifact_download_bytes": {"type": "integer", "minimum": 0},
+        "network_cap_bytes": {"type": "integer", "minimum": 0},
+        "estimated_working_storage_bytes": {"type": "integer", "minimum": 0},
+        "working_storage_cap_bytes": {"type": "integer", "minimum": 0}
+      }
+    }
+  },
+  "$defs": {
+    "nullable_text": {"type": ["string", "null"], "minLength": 1},
+    "relative_path": {
+      "type": "string",
+      "minLength": 1,
+      "pattern": "^(?!/)(?!.*(?:^|/)\\.\\.(?:/|$)).+$"
+    },
+    "integrity": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["method", "algorithm", "value", "evidence_url"],
+      "properties": {
+        "method": {"enum": ["digest", "pinned_source", "signed_release", "package_lock", "unavailable"]},
+        "algorithm": {"enum": ["sha256", "sha512", null]},
+        "value": {"$ref": "#/$defs/nullable_text"},
+        "evidence_url": {"type": ["string", "null"], "format": "uri"}
+      },
+      "allOf": [
+        {
+          "if": {"properties": {"method": {"const": "digest"}}},
+          "then": {
+            "properties": {
+              "algorithm": {"enum": ["sha256", "sha512"]},
+              "value": {"type": "string"},
+              "evidence_url": {"type": "string", "format": "uri"}
+            }
+          },
+          "else": {"properties": {"algorithm": {"const": null}}}
+        },
+        {
+          "if": {"properties": {"algorithm": {"const": "sha256"}}},
+          "then": {"properties": {"value": {"type": "string", "pattern": "^[a-fA-F0-9]{64}$"}}}
+        },
+        {
+          "if": {"properties": {"algorithm": {"const": "sha512"}}},
+          "then": {"properties": {"value": {"type": "string", "pattern": "^[a-fA-F0-9]{128}$"}}}
+        }
+      ]
+    },
+    "artifact": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["id", "roles", "disposition", "source", "destination_root_id", "destination", "size_bytes", "license", "provenance", "expected_integrity", "runtime_policy_id"],
+      "properties": {
+        "id": {"type": "string", "minLength": 1},
+        "roles": {
+          "type": "array",
+          "minItems": 1,
+          "uniqueItems": true,
+          "items": {"enum": ["weights", "vision", "accelerator", "runtime", "dependency", "metadata"]}
+        },
+        "disposition": {"enum": ["required", "optional", "excluded"]},
+        "source": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["url", "repository", "revision", "filename"],
+          "properties": {
+            "url": {"type": "string", "format": "uri"},
+            "repository": {"$ref": "#/$defs/nullable_text"},
+            "revision": {"$ref": "#/$defs/nullable_text"},
+            "filename": {"type": "string", "minLength": 1}
+          }
+        },
+        "destination_root_id": {"$ref": "#/$defs/nullable_text"},
+        "destination": {"anyOf": [{"$ref": "#/$defs/relative_path"}, {"type": "null"}]},
+        "size_bytes": {"type": ["integer", "null"], "minimum": 0},
+        "license": {"$ref": "#/$defs/nullable_text"},
+        "provenance": {"$ref": "#/$defs/nullable_text"},
+        "expected_integrity": {"$ref": "#/$defs/integrity"},
+        "runtime_policy_id": {"$ref": "#/$defs/nullable_text"}
+      },
+      "allOf": [
+        {
+          "if": {"properties": {"disposition": {"enum": ["required", "optional"]}}},
+          "then": {
+            "properties": {
+              "source": {"properties": {"revision": {"type": "string", "minLength": 1}}},
+              "destination_root_id": {"type": "string", "minLength": 1},
+              "destination": {"$ref": "#/$defs/relative_path"},
+              "size_bytes": {"type": "integer", "minimum": 0},
+              "license": {"type": "string", "minLength": 1},
+              "provenance": {"type": "string", "minLength": 1},
+              "expected_integrity": {
+                "properties": {
+                  "method": {"enum": ["digest", "pinned_source", "signed_release", "package_lock"]},
+                  "value": {"type": "string", "minLength": 1},
+                  "evidence_url": {"type": "string", "format": "uri"}
+                }
+              }
+            },
+            "allOf": [
+              {
+                "if": {"properties": {"roles": {"contains": {"enum": ["weights", "vision", "accelerator"]}}}},
+                "then": {"properties": {"expected_integrity": {"properties": {"method": {"const": "digest"}}}}}
+              },
+              {
+                "if": {"properties": {"roles": {"contains": {"const": "runtime"}}}},
+                "then": {"properties": {"runtime_policy_id": {"type": "string", "minLength": 1}}}
+              }
+            ]
+          }
+        }
+      ]
+    },
+    "runtime_policy": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["id", "mode", "source_url", "exact_revision", "channel", "minimum_version", "maximum_version", "permitted_changes"],
+      "properties": {
+        "id": {"type": "string", "minLength": 1},
+        "mode": {"enum": ["pinned", "bounded_channel"]},
+        "source_url": {"type": "string", "format": "uri"},
+        "exact_revision": {"$ref": "#/$defs/nullable_text"},
+        "channel": {"$ref": "#/$defs/nullable_text"},
+        "minimum_version": {"$ref": "#/$defs/nullable_text"},
+        "maximum_version": {"$ref": "#/$defs/nullable_text"},
+        "permitted_changes": {"type": "string", "minLength": 1}
+      },
+      "allOf": [
+        {
+          "if": {"properties": {"mode": {"const": "pinned"}}},
+          "then": {
+            "properties": {
+              "exact_revision": {"type": "string", "minLength": 1},
+              "channel": {"const": null},
+              "minimum_version": {"const": null},
+              "maximum_version": {"const": null}
+            }
+          },
+          "else": {
+            "properties": {
+              "exact_revision": {"const": null},
+              "channel": {"type": "string", "minLength": 1},
+              "minimum_version": {"type": "string", "minLength": 1},
+              "maximum_version": {"type": "string", "minLength": 1}
+            }
+          }
+        }
+      ]
+    }
+  }
+}

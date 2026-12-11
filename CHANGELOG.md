@@ -1,3 +1,72 @@
+# v46 → v47: require a bounded larger-context comparison
+
+- Treat starting context as provisional; make one meaningfully larger effective usable-input comparison core even when initial coding/speed tests pass.
+- Derive the next step from detected model/runtime/harness limits, memory topology and measured costs; require no named model, hardware, harness, fixed token size or enlargement ratio.
+- Support fixed/automatically managed windows through predeclared larger operating input budgets; distinguish tested capacity from an advertised or already-maximal configured window.
+- Compare common-input coding and added-capacity recall/output/safety, reserving final default/compaction revalidation; the largest window need not win.
+- Permit explicit user scope or evidence-backed upper-limit/resource exceptions without unsafe trials. Unrun access, support-evidence or budget blockers remain PARTIAL and follow existing approval/time rules.
+- Add a completion question and visible chat/report disclosure of tested configured windows, actual input coverage, selection reasons and larger untested profiles.
+- Align planning/state/decision/matrix/handoff templates and budget guidance. Further expansion remains optional; no exhaustive maximum-context search or retroactive rewriting of prior run evidence.
+
+# v45 → v46: prevent size-only shortlist exclusions
+
+- Require a bounded alternative-profile check before excluding a potentially competitive checkpoint for fit or speed; a different documented placement mode of the same artifact can qualify as the alternative.
+- Separate full download size from resident weights, mapped lookup tables, cache/work buffers and OS headroom; distinguish documented selective placement from generic memory mapping.
+- Tie performance evidence to backend, placement mode, precision, hardware and input length; cross-mode speed remains provisional or unknown.
+- Name and compare the strongest omitted checkpoint against rank five before delivering the shortlist. Disclose unresolved, potentially displacing paths instead of calling them infeasible; preserve the selected-model audit reserve.
+
+# v44 → v45: capability-driven limits, bounded evaluation and run ownership
+
+- Replace conflicting output floors/ratios with hard-limit-first sizing from completed workload responses; fill usable input rather than total context.
+- Order private capability probes before accurate registration and real harness verification; define safe fallback, partial and blocked handoff routes.
+- Reserve selected-artifact audit time and distinguish shortlist deadlines from essential-audit blockers.
+- Define bounded core versus optional exploration; choose the best tested practical context instead of requiring an absolute maximum.
+- Derive memory margins/observation thresholds from detected pools and workload evidence, not a universal percentage or fixed accelerator margin.
+- Isolate runs and approvals, require verified exclusive ownership, and separate workspace-generated paths from installed skill paths.
+- Distinguish exact runtime pins from explicitly bounded upgrade policies; add manifest/verification schemas and semantic validation rules.
+- Complete user-facing game launch in acceptance and preserve the original game clock for any later revalidation.
+- Use generic capability descriptions throughout current instructions; named benchmark/data sources remain discovery resources, not mandated models or coding harnesses.
+
+# Historical changes
+
+The entries below describe prior versions, not current requirements. Superseded limits, examples and workflow rules must not be used to configure a new run.
+
+# v43 → v44: faster research through compact evidence and source reuse
+
+- Target 5–7 active minutes to the five-model shortlist and 3–5 more for the chosen-model plan, including inspection and writing; retain the combined 20-minute ceiling.
+- Batch metadata/source reads, reuse shared leaderboards/cards, and bound repeat searches/dynamic-page recovery. Deepen comparisons only for decision-changing gaps.
+- Keep the discovery ledger around 600–900 authored words and approval-plan prose around 500–800, with exact artifact/build data in a generated, validated manifest.
+- Defer detailed maximum-context/KV calculations and routine implementation inspection until selected-model audit/tuning; preserve necessary fit, compatibility, integrity, accelerator and approval checks.
+- Motivation: the v43 session delivered five models in about 10m25s, then the chosen-model plan in about 9m03s excluding user waits. Streaming two large documentation patches alone took about 6m50s; reducing duplicated writing is a primary improvement.
+
+# v42 → v43: five-model completion before selection
+
+- Make five distinct ranked checkpoints the default deliverable, not an optional maximum.
+- Separate brief evidence checks for all five finalists from deep comparison of the leader and up to two challengers.
+- Fill empty slots before applying displacement tests. Lower-ranked candidates need practical coding value, not proof they outperform the top three.
+- Require a bounded completion pass when fewer than five are established; reuse the candidate ledger and omission expansion within the existing discovery budget.
+- Permit shorter lists only with specific evidence/feasibility or budget reasons. Record target/presented counts and unfinished lookups; never fabricate evidence or count multiple quants of one model.
+
+# v41 → v42: practical speed evidence and explicit coding-quality sources
+
+- Replace the exact 16K/32K lower-bound gate with SUPPORTED / PLAUSIBLE / BELOW TARGET / UNKNOWN. Source-backed nearby-hardware and short-decode evidence can support provisional shortlist entries; crossing ranges do not automatically exclude them.
+- Retain the ≥20 tokens/s ordinary-coding target and exclusion of clearly slow profiles. Separate discovery forecasts from measured per-context results; remove two-point certification and routine speed-trade-off approval requirements.
+- Require the official SWE-bench leaderboard as the coding-quality starting point, official Terminal-Bench as a secondary source, and original reports as a labelled coverage fallback. Missing entries are not zero scores.
+- Compare exact checkpoints, benchmark versions, harnesses and budgets. Prioritize coding success/repair-adjusted completion time over additional decode speed; record unresolved comparisons without inventing superiority.
+- Align selection, approval, optimization, handoff and templates. Motivation: the v41 trial excluded plausible candidates because nearby-Mac and short/trimmed benchmark evidence could not certify a sustained lower bound.
+- On recovery after a skill revision, reuse factual evidence but reassess old policy classifications instead of inheriting a superseded “no qualifiers” result.
+
+# v40 → v41: mandatory shortlist speed eligibility (superseded by v42)
+
+- Require ≥20 sustained output tokens/s at both 16K and 32K actual input for every standard shortlist entry, before ranking for capability, task time, freshness or lineage.
+- Define QUALIFIES / BELOW TARGET / UNCERTAIN, conservative forecast bounds, input points and accepted-output accounting; crossing ranges and missing evidence cannot qualify.
+- Remove slower-capability and provisional-row loopholes. Allow fewer than five or zero qualifiers; define one labelled no-qualifier fallback and explicit user-requested/preselected exceptions.
+- Reassess the exact proposed profile before installation approval. Record disclosed speed exceptions and final measured compliance separately from installation, coding functionality and optimization coverage.
+- Align optimization, handoff and templates with the same two-point requirement; retain mandatory tuning after the speed requirement passes.
+- Clarify that preselection skips broad discovery only, not the chosen-artifact audit or its research ceiling.
+
+Earlier entries below describe historical versions, not overrides of the current instructions.
+
 # v39 → v40: choose the model before planning its installation
 
 - Shortlist first; audit downloads and runtime details only for the checkpoint the user selects. A preselection skips the shortlist.
