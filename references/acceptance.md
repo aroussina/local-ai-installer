@@ -2,13 +2,13 @@
 
 Read once a safe usable final profile is deployed and the core completion review/partial-continuation decision is recorded. If no such profile exists, skip generation and hand off its blocker. Keep evaluator solutions out of the local model's context. The local model writes/repairs all game code; the installer observes, tests and reports defects, never substitutes an implementation.
 
-**Exit condition:** Independently verified, visibly playable two-level Sokoban, including launch for the user within both active-time budgets; OR a clearly reported FAIL/BLOCKED/UNVERIFIED outcome with an explicit request for a **specific** amount of extra time when the approved cap is reached. Never mark failure as PASS because source tests or a win flag succeeded. Then read Phase 5 to hand off.
+**Exit condition:** Independently verify and launch the visibly playable two-level Sokoban game within both active-time budgets, or record the observed failure or blocker. If a budget is exhausted and further work remains, use the time decision below. Then read [Handoff](handoff.md).
 
 ---
 
-Run the selected local model **through the actual harness** in a fresh empty project, with a self-contained playable browser Sokoban game (`index.html`, no dependencies). Require arrow-key movement, walls, legal one-crate pushing, goals, undo, restart, two fixed levels, completion and level progression. Game generation is **validation**, not the installation's objective; do not polish or extend it.
+Run the selected local model **through one verified, approved harness** in a fresh empty project. If several qualify, use the user’s preferred target when specified and record which one runs the game. Ask the local model to build a self-contained playable browser Sokoban game (`index.html`, no dependencies). Require arrow-key movement, walls, legal one-crate pushing, goals, undo, restart, two fixed levels, completion and level progression. Game generation is **validation**, not the installation's objective; do not polish or extend it.
 
-**Clock ownership:** Record the Sokoban start before the first game-specific preparation or generation action. Its clock covers prompt/fixture preparation, generation, repairs, server startup, browser verification and final user-facing launch. Exclude only the genuine idle/download intervals allowed by operations; do not reset when switching sessions or entering handoff.
+**Clock ownership:** Record the Sokoban start before the first game-specific preparation or generation action. Its clock covers prompt/fixture preparation, generation, repairs, server startup, browser verification and final user-facing launch. Use the active-time accounting in [Operations](operations.md). Keep this clock across sessions and handoff.
 
 **Level 1**
 ```text
@@ -36,7 +36,7 @@ Run the selected local model **through the actual harness** in a fresh empty pro
 
 `#` wall; `@` player; `$` crate; `.` goal; space floor. **Evaluator-only solutions:** level 1 `LUDRRU`; level 2 `ULLUUDRRRDLDRRURUU`. Never supply solutions or game code to the local model. The installer may inspect, test and send targeted error reports, but **all game implementation and repairs must be performed by the selected local model through the actual harness**. The installer may not write or repair the game's code.
 
-**Playability is a mandatory acceptance gate.** Start an owned local server for the generated artifact and verify the exact user-facing URL in the browser; this served version is the acceptance target. At normal zoom, check a comfortably visible board, distinguishable cells/actors, visible instructions and usable controls. A collapsed board, invisible actor, broken input or runtime error is FAIL even if hidden state or a completion message claims success. Missing browser access is BLOCKED/UNVERIFIED; source-only tests do not replace play.
+**Playability is a mandatory acceptance gate.** Start an owned local server for the generated artifact and verify the exact user-facing URL in the browser; this served version is the acceptance target. At normal zoom, check a comfortably visible board, distinguishable cells/actors, visible instructions and usable controls. A collapsed board, invisible actor, broken input or runtime error is FAIL even if hidden state or a completion message claims success. Missing browser access is BLOCKED. If verification was not performed for another reason, record UNVERIFIED and explain why. Source-only tests do not replace play.
 
 Then independently interact with the real game: wall/crate collisions, legal pushes, undo, restart, both levels solved through normal keyboard input, and visible completion and progression. Check final-level controls as well as startup. Observe the rendered board as moves happen. Evaluator solutions may guide keyboard input, but **blindly replaying solutions into an unreadable game, inspecting hidden state, or reaching a win flag is not proof of playability**. Syntax checks, screenshots, DOM assertions and model-written tests are supporting evidence, not substitutes for visible gameplay.
 

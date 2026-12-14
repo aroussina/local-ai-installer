@@ -1,3 +1,17 @@
+# Changelog
+
+These entries describe changes between versions. Current workflow rules are in [the skill](SKILL.md) and its references.
+
+## v49 → v50: route workflow instructions to their owning phases
+
+- Keep the skill entrypoint to a purpose and phase map. Move execution, recovery and approval rules to Operations, speed and context criteria to Optimization, and outcome reporting to Handoff.
+- Clarify budget stops, in-policy manifest revisions, final-profile compaction and evidence across multiple selected harnesses.
+
+# v48 → v49: confirm coding harness targets before installation
+
+- Ask for one, several, or all detected targets when multiple harnesses or editor editions are installed and the user has yet to specify an exact set.
+- Record the selection in the approved scope and verify each selected interface. Disclose shared configuration effects before changing settings.
+
 # v47 → v48: find the largest fast context
 
 - Make expansion and boundary refinement core for the approved model and runtime. Choose the largest usable input that meets declared speed, correctness and memory criteria.

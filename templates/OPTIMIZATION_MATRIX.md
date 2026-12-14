@@ -14,12 +14,12 @@
 | Context/output/cache | | | | | UNVERIFIED |
 | Thinking level (one row per tested level or budget) | Requested / effective effort; C/I/O | Other supported levels; reasons for omissions | Same prompt, clean fixture, time checkpoint and independent checks | First write; first-pass correctness; finish/truncations; tokens and decode t/s; elapsed; repairs and added time | Everyday default or alternative, evidence and limits |
 | Acceleration: external drafter / native head / other | | | | | UNVERIFIED |
-| Harness settings and ordinary-project behavior | | | | | UNVERIFIED |
+| Harness settings and ordinary-project behavior (per selected target) | | | | | UNVERIFIED |
 | Genuine automatic compaction / rebuild | | | | | UNVERIFIED |
 | Everyday memory, stop/restart/cancel | | | | | UNVERIFIED |
 | Optimized code correctness / complete tool calls | | | | | UNVERIFIED |
 
-**Valid dispositions:** PASS, FAIL, PARTIAL, UNVERIFIED, UNSUPPORTED, INCOMPATIBLE, UNSAFE, APPROVAL-BLOCKED, LOW-VALUE, BUDGET-LIMITED (choose as relevant; explain each). Unsupported and low-value require **positive scoped evidence**, not merely an unsuccessful startup or no result in the main repository. Record active-time cost for skipped material checks.
+**Valid dispositions:** PASS, FAIL, PARTIAL, UNVERIFIED, UNSUPPORTED, BLOCKED, INCOMPATIBLE, UNSAFE, APPROVAL-BLOCKED, LOW-VALUE, BUDGET-LIMITED (choose as relevant; explain each). Unsupported and low-value require **positive scoped evidence**, not merely an unsuccessful startup or no result in the main repository. Record active-time cost for skipped material checks.
 
 **Speed assessment:** PASS / FAIL / UNVERIFIED against ≥20 per tested input length under optimization test 1. Record coverage and slowdowns separately; no universal speed verdict from one length. Forecasts cannot count as measured passes. Missing exact 16K/32K coverage alone does not fail installation or completed optimization checks.
 

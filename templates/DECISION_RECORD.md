@@ -5,7 +5,7 @@
 | Decision / candidate profile | Supporting evidence and applicability | Predeclared test or keep/revert criterion | Outcome / disposition | Next discriminating check, remaining uncertainty and active cost |
 | --- | --- | --- | --- | --- |
 | Main model / quantization / runtime | TO_MEASURE | Safe actual tool completion and memory | UNVERIFIED | |
-| Core plan versus optional exploration | Workload, baseline timings, available allowance; reserve required context comparison and revalidation | Complete core and explicit scope before further optional expansion; preserve finish reserve | UNVERIFIED | Missing core tests and any required consent |
+| Core plan versus optional exploration | Workload, baseline timings, available allowance; reserve context search, boundary refinement and revalidation | Complete core and explicit scope before further optional expansion; preserve finish reserve | UNVERIFIED | Missing core tests and any required consent |
 | Memory policy | Detected topology, baseline variability, peak allocation estimates, metric semantics | Predeclared byte margins, observation window and stop thresholds | UNVERIFIED | Missing diagnostics or unsafe condition |
 | Coding-quality leader versus strongest challenger | Official SWE-bench, Terminal-Bench or original report; exact versions/harnesses; independent or developer-reported | Comparable task success and repair-adjusted time ahead of extra decode speed | Comparison supported or unresolved; provisional recommendation if needed | Decision-changing evidence gap and bounded lookup |
 | Speed forecast → measured final behavior | SUPPORTED/PLAUSIBLE/BELOW TARGET/UNKNOWN; source context and actual final-profile measurements | ≥20 target at representative coding input; correctness/task time; optimization test 1 | UNVERIFIED; per-length target results and forecast differences | Decision-relevant context/retest and cost; coverage limitations |
@@ -18,7 +18,6 @@
 ## Core completion and optional review
 
 - Core checks performed / failed / unsupported / unrun: UNVERIFIED
-- Larger usable-input profile tested / concrete evidence or explicit user instruction preventing comparison: UNVERIFIED
 - Configured windows / largest actual inputs / largest passing window / nearest rejection or verified limit / unresolved range and next trial: UNVERIFIED
 - Safe selected profile / essential blocker: UNVERIFIED
 - Strongest untested optional profile, reviewed once: UNVERIFIED

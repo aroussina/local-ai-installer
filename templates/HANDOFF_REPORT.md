@@ -21,7 +21,7 @@
 | Exact model and developer | |
 | Verified original release date (or honest uncertainty) | |
 | Installed compressed version / precision | |
-| Coding app and exact model-selector label | |
+| Selected app/edition or CLI, exact model-selector label or launch command, and status per target | |
 | Effective context window and tested usable input | [Compared windows and actual inputs, largest passing window, nearest rejection or verified limit and reason, unresolved range and blocker if applicable] |
 | Maximum response length, including thinking/tools | |
 | Image input (screenshots) and how the coding app declares it | |
@@ -39,7 +39,7 @@
 - Play verified Sokoban (reuse the Phase 4 URL/server; no automatic second launch):
 - Stop game server (verified command):
 
-## Five independent outcomes
+## Independent outcomes
 
 | Gate | Status and precise evidence |
 | --- | --- |
@@ -50,7 +50,7 @@
 | Sokoban **functionality** | UNVERIFIED |
 | Sokoban **within original time budget** | UNVERIFIED |
 
-**Separate speed assessment:** [Target result per tested input length under optimization test 1; state coverage. Never infer from the five outcomes, a forecast or approval. No universal model pass/fail from one length].
+**Separate speed assessment:** [Target result per tested input length under optimization test 1; state coverage. Use observed generation measurements under the optimization speed assessment. No universal model pass/fail from one length].
 
 ## Technical details and evidence
 
@@ -66,7 +66,7 @@ Runtime policy and exact resolved build:
 
 ### Effective context/output/thinking, compaction arithmetic and inherited settings
 
-Hard limits, C/O/I/R_extra, usable input U, actual compaction threshold and best tested practical context:
+Hard limits, C/O/I/R_extra, usable input U, actual compaction threshold and largest verified passing context:
 
 Largest fast context: [configured windows, operating budgets and actual inputs, shared-input results and near-limit speed/coding/safety, largest pass, nearest rejection or verified limit with reason, resolution and untested range. If incomplete, record the blocker and next trial.]
 
@@ -76,7 +76,7 @@ Thinking comparison: [link matrix rows; state matching task and reply cap, first
 
 ### Speed, cold/warm prefill, correctness, and task-time measurement provenance
 
-| Actual input tokens | Final profile / task | Accepted output tokens and generation time | Sustained output tokens/s | Evidence / limitation |
+| Actual input tokens | Final profile / task | Accepted output tokens and generation time | Sustained output tokens/s | Target status / evidence |
 | --- | --- | --- | --- | --- |
 | Representative coding input (~16–32K if safe) | | | | |
 | Additional context if decision-relevant | | | | |

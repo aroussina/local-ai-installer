@@ -3,7 +3,7 @@
 > Create as `<run_dir>/RUN_STATE.md` after resolving run identity/ownership. Update at phase transitions, material decisions, approval, budget checkpoints and recovery. Placeholders are not evidence.
 
 - Run started (local timestamp): NOT_STARTED
-- Skill version used for current policy decisions: v48
+- Skill version used for current policy decisions: v50
 - Run ID / absolute workspace / absolute run directory: TO_RESOLVE
 - Owner identity / nonce / acquired / last independently verified: NOT_OWNED
 - Workspace lock / account-resource locks / conflicts: NONE
@@ -12,7 +12,7 @@
 - Phase: 0 — safe inspection
 - Phase reference to load: references/operations.md
 - Last VERIFIED gate / evidence: NONE
-- **Next concrete tool action:** Read operations rules; inspect machine and installed harness
+- **Next concrete tool action:** TO_PLAN
 - Blocker / next user decision: NONE
 - Model selection (checkpoint, user's wording/time or preselection): NOT_SELECTED
 - Selected checkpoint and artifact: UNSELECTED
@@ -21,7 +21,10 @@
 - Open-selection shortlist completion: target=5 distinct checkpoints; presented=NOT_STARTED; completion pass/evidence or specific shortage/budget exception=NONE (preselection: NOT_APPLICABLE)
 - Exception request / disclosed speed-quality uncertainty / installation approval: NONE
 - Final-profile measured speed by actual input length / coverage: UNVERIFIED (≥20 target result per tested length, not inferred from discovery)
-- Runtime / build and actual harness / version: UNVERIFIED
+- Runtime / build: UNVERIFIED
+- Detected harness targets / editions / interfaces / versions and shared configuration: NOT_INSPECTED
+- Selected harness targets / exact user wording and time / pending decision: NOT_SELECTED
+- Per-target integration results / selector / evidence: UNVERIFIED
 - Approved scope (exact model, weights, runtime, accelerators, paths, actions): NONE
 - Installation approval (quantization, scope, user's wording/time): NOT_REQUESTED
 - Approved plan revision / immutable manifest snapshot / SHA-256: NONE
@@ -57,8 +60,9 @@
 | Gate | Status | Evidence / next required action |
 | --- | --- | --- |
 | User chose a model (or explicitly preselected it) | UNVERIFIED | WAITING_FOR_MODEL_SELECTION when shortlist presented |
+| Coding harness targets selected | UNVERIFIED | WAITING_FOR_HARNESS_SELECTION if multiple targets exist and the set is unresolved |
 | Installation plan for that checkpoint and quantization | UNVERIFIED | WAITING_FOR_INSTALL_APPROVAL when plan presented |
-| Scoped installation approval received | BLOCKED | |
+| Scoped installation approval received | UNVERIFIED | Mark BLOCKED if required approval prevents progress. |
 | Safe weights and runtime installed | UNVERIFIED | |
 | Persistent harness model selection | UNVERIFIED | |
 | Ordinary-project inheritance | UNVERIFIED | |
@@ -71,8 +75,6 @@
 | Phase 4 served artifact / URL / reset / ownership / launch timestamp | UNVERIFIED | Same game clock includes any relaunch during handoff |
 | Final handoff | UNVERIFIED | |
 
-## After compaction/interruption
+## Recovery
 
-1. Read this state and the *current* phase reference from the skill folder.
-2. Read `<run_dir>/DECISION_RECORD.md` if it exists.
-3. Verify owner/lock, run/plan approval, artifact revision and service state. Resume only this run's next authorized action. A new conversation/run does not automatically inherit approval.
+Follow Operations in the installed skill for the recovery sequence and ownership checks.

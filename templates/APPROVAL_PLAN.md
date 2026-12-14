@@ -1,6 +1,6 @@
 # Proposed local AI installation — approval plan
 
-> Create `<run_dir>/APPROVAL_PLAN.md` only after model selection. Bind it to run ID and plan/manifest revisions. It is a proposal until the user approves the stated scope.
+> Create `<run_dir>/APPROVAL_PLAN.md` only after model selection and resolution of the harness targets. Bind it to run ID and plan/manifest revisions. It is a proposal until the user approves the stated scope.
 
 > Aim for 500–800 authored words plus a compact accelerator-disposition table and linked `ARTIFACT_MANIFEST.json`. Generate exact artifact metadata from authoritative sources, validate it, and reference it here; do not copy all hashes/shards into several reports. All mandatory checks and material choices remain required. Do not compress prose by removing spaces.
 
@@ -19,9 +19,10 @@
 - **Image input (supported natively / via companion file URL, revision, size / not supported; user's choice):** TO_VERIFY
 - **Selected or optional runtime/build and reason:** TO_VERIFY
 - **Runtime update authorization:** [PINNED exact revision/digest, or BOUNDED_CHANNEL exact source/channel/inclusive version bounds/permitted changes/caps; no implied upgrade permission]
-- **Detected coding harness / how model will appear:** TO_VERIFY
+- **Detected harness inventory and selected targets:** [App or CLI, edition/version, interface, and selection evidence. Name exactly what “all” covers.]
+- **Integration per selected target:** [Model selector or launch command, config paths and scope, shared effects, verification, rollback, and any unresolved support.]
 - **System changes:** Paths/config keys to be added or edited, owned services, backups; preserve defaults
-- **Core tests and budget:** [integration, bounded coding/thinking/acceleration/memory checks; provisional context and required larger usable-input comparison or documented exception; reserve comparison and affected final-profile compaction/default revalidation; error/cancellation, Sokoban launch and report; estimated cost and finishing reserve]
+- **Core tests and budget:** [integration, bounded coding/thinking/acceleration/memory checks; search for the largest fast context and boundary refinement or documented exception, plus affected final-profile compaction/default revalidation; error/cancellation, Sokoban launch and report; estimated cost and finishing reserve]
 - **Optional exploration / explicitly promised comparisons:** [prioritized experiments, workload benefit, estimated cost and remaining allowance; not an absolute-context search]
 - **Partial/failure branch:** [feature limitations preserved; no safe usable profile → failed/blocked handoff; core over-budget → specific extra-time or partial-continuation decision]
 - **Hardware fit:** [resident weights + touched SSD-backed pages + context/cache, buffers, drafts and OS allowance; estimated range, remaining headroom and assumptions]. For large tables, record mapped size separately, tensor breakdown source, backend/build support and how residency will be tested after approval. Show open-app usage separately as a conditional trade-off.
