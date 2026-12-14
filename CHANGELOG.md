@@ -1,3 +1,9 @@
+# v47 → v48: find the largest fast context
+
+- Make expansion and boundary refinement core for the approved model and runtime. Choose the largest usable input that meets declared speed, correctness and memory criteria.
+- Compare end-to-end coding time at shared input lengths and measure decode speed on a complete near-limit coding task. Track reading and compaction latency separately.
+- Record the largest passing window and its observed rejection or verified limit. Report PARTIAL and the remaining range when the approved evaluation ends before the boundary is established.
+
 # v46 → v47: require a bounded larger-context comparison
 
 - Treat starting context as provisional; make one meaningfully larger effective usable-input comparison core even when initial coding/speed tests pass.

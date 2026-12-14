@@ -5,7 +5,7 @@
 <!-- Chat layout: use these labelled bullets in the final message after readiness and selector.
      In the written report, fill the snapshot table below instead.
 - **Model:** [developer/checkpoint, original release date or uncertainty, installed compressed version]
-- **Context window:** [total and practical input; shared by code, conversation and reply; tested configured windows versus actual input coverage; selected window and reason; larger untested windows or concrete exception/blocker]
+- **Context window:** [total and practical input shared by code, conversation and reply, tested windows and actual inputs, largest passing window, nearest rejection or verified limit, unresolved range]
 - **Maximum reply:** [per-response ceiling, including thinking and tool instructions]
 - **Images:** [whether this setup accepts screenshots, and what happens if text-only]
 - **Thinking:** [Use LEVEL for everyday coding: checked result and time versus alternative. Active automatically or select HOW. If fixed/unsupported or provisional, say so.]
@@ -22,7 +22,7 @@
 | Verified original release date (or honest uncertainty) | |
 | Installed compressed version / precision | |
 | Coding app and exact model-selector label | |
-| Effective context window and tested usable input | [Compared configured windows, largest actual input, selected window and reason; prominently disclose larger untested profiles and any exception/blocker] |
+| Effective context window and tested usable input | [Compared windows and actual inputs, largest passing window, nearest rejection or verified limit and reason, unresolved range and blocker if applicable] |
 | Maximum response length, including thinking/tools | |
 | Image input (screenshots) and how the coding app declares it | |
 | Recommended everyday thinking level | [Level, measured reason, active default or exact manual selector; limitation if not comparable] |
@@ -46,7 +46,7 @@
 | Persistent harness model availability | UNVERIFIED |
 | Ordinary-project inheritance and continuation | UNVERIFIED |
 | Runtime safety / completed tool calls | UNVERIFIED |
-| Optimization coverage | UNVERIFIED — core includes required larger-context comparison or documented exception; unrun blocked/budget-limited checks keep core PARTIAL; optional exploration and task failures separate |
+| Optimization coverage | UNVERIFIED — record largest passing context and the rejection or verified limit. An unresolved boundary keeps core PARTIAL. Track optional exploration and task failures separately. |
 | Sokoban **functionality** | UNVERIFIED |
 | Sokoban **within original time budget** | UNVERIFIED |
 
@@ -68,7 +68,7 @@ Runtime policy and exact resolved build:
 
 Hard limits, C/O/I/R_extra, usable input U, actual compaction threshold and best tested practical context:
 
-Required larger-context comparison: [baseline/candidate configured limits and actual tested inputs; common-input regression and added-capacity results; memory/latency/correctness trade-off; selected window and reason; exact sourced constraint/user exception or unresolved blocker if unrun. Do not infer a maximum from the starting window].
+Largest fast context: [configured windows, operating budgets and actual inputs, shared-input results and near-limit speed/coding/safety, largest pass, nearest rejection or verified limit with reason, resolution and untested range. If incomplete, record the blocker and next trial.]
 
 Thinking comparison: [link matrix rows; state matching task and reply cap, first-pass correctness, elapsed and repair time, skipped levels, and how the effective default was verified].
 

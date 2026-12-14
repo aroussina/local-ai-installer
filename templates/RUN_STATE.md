@@ -3,7 +3,7 @@
 > Create as `<run_dir>/RUN_STATE.md` after resolving run identity/ownership. Update at phase transitions, material decisions, approval, budget checkpoints and recovery. Placeholders are not evidence.
 
 - Run started (local timestamp): NOT_STARTED
-- Skill version used for current policy decisions: v47
+- Skill version used for current policy decisions: v48
 - Run ID / absolute workspace / absolute run directory: TO_RESOLVE
 - Owner identity / nonce / acquired / last independently verified: NOT_OWNED
 - Workspace lock / account-resource locks / conflicts: NONE
@@ -45,8 +45,8 @@
 - Optional exploration allowance / selected experiments / explicit additional comparisons: NONE
 - Memory policy: TO_DECLARE (topology, metrics/units, byte margins, interval/window, sustained thresholds and reasons)
 - Effective context arithmetic: TO_VERIFY (C, O, I if present, extra reserve, U, real compaction threshold; no double counting)
-- Required larger-context comparison / reserved test and revalidation cost: NOT_PLANNED (baseline/candidate C/O/I/R_extra/U and operating input budgets; derive next meaningful working-input step, including fixed/managed windows)
-- Context coverage / selection: UNVERIFIED (configured windows versus actual tested input; selected profile and reason; exact exception/blocker and source if no larger trial)
+- Search for the largest fast context / reserved trial, refinement and revalidation cost: NOT_PLANNED (C/O/I/R_extra/U, operating budgets, fixed/managed settings, speed and safety criteria, resolution, next trial)
+- Context coverage / selection: UNVERIFIED (configured windows versus actual tested input, largest pass, nearest rejection or verified limit and reason, unresolved range and next trial)
 - Download-only intervals excluded: NONE
 - Genuine idle/approval-wait intervals excluded: NONE
 - Concurrent activity accounting: not yet applicable
@@ -63,7 +63,7 @@
 | Persistent harness model selection | UNVERIFIED | |
 | Ordinary-project inheritance | UNVERIFIED | |
 | Core optimization coverage | UNVERIFIED | Coverage is separate from task/candidate success |
-| Larger-context comparison or evidence-backed exception | UNVERIFIED | Initial success does not waive the comparison; unrun blocked/budget-limited checks keep core coverage PARTIAL |
+| Largest fast context or evidence-backed limit | UNVERIFIED | Record largest pass, rejection or verified limit, and resolution. A budget-, access- or evidence-limited search remains PARTIAL. |
 | Optional exploration / completion review | UNVERIFIED | No claim of absolute optimum or maximum context |
 | Genuine automatic compaction and continuation | UNVERIFIED | |
 | Sokoban functionality | UNVERIFIED | |
