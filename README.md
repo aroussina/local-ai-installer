@@ -2,7 +2,7 @@
 
 Local AI Installer helps you choose a coding model for your Mac, run it in the coding agent you already use, and check how well it works on your hardware. It installs and tunes **one model per run**.
 
-**Recommended model for running the installer:** In your coding agent, select **Astra** or **Claude Opus 5.5** at **High effort**for best results. You can use another model of comparable or greater capability. This model researches, installs, and tests the local model you choose later.
+**Recommended model for running the installer:** In your coding agent, select **Astra** or **Claude Opus 5.5** at **High effort** for best results. You can use another model of comparable or greater capability. This model researches, installs, and tests the local model you choose later.
 
 The skill instructs your coding agent to track **180 minutes of active work**, starting with the first hardware check. At the limit, the agent must pause and get your approval for a specific amount of extra time before continuing. This is a rule the agent follows, not a system timer that shuts down your Mac or the model. See the [time budget](#time-budget) for what counts.
 
