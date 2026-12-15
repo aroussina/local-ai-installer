@@ -3,7 +3,7 @@
 > Create as `<run_dir>/RUN_STATE.md` after resolving run identity/ownership. Update at phase transitions, material decisions, approval, budget checkpoints and recovery. Placeholders are not evidence.
 
 - Run started (local timestamp): NOT_STARTED
-- Skill version used for current policy decisions: v50
+- Skill version used for current policy decisions: RECORD_FROM_SKILL
 - Run ID / absolute workspace / absolute run directory: TO_RESOLVE
 - Owner identity / nonce / acquired / last independently verified: NOT_OWNED
 - Workspace lock / account-resource locks / conflicts: NONE
@@ -15,6 +15,7 @@
 - **Next concrete tool action:** TO_PLAN
 - Blocker / next user decision: NONE
 - Model selection (checkpoint, user's wording/time or preselection): NOT_SELECTED
+- Quantization selection (exact build, user's wording/time or preselection): NOT_SELECTED
 - Selected checkpoint and artifact: UNSELECTED
 - Discovery speed evidence class / source input lengths / forecast: NOT_ASSESSED (SUPPORTED / PLAUSIBLE / BELOW TARGET / UNKNOWN; no exact two-point proof required)
 - Coding-quality source comparison / verdict: NOT_ASSESSED (official SWE-bench first; Terminal-Bench and original-report fallbacks; record comparable or unresolved)
@@ -25,6 +26,7 @@
 - Detected harness targets / editions / interfaces / versions and shared configuration: NOT_INSPECTED
 - Selected harness targets / exact user wording and time / pending decision: NOT_SELECTED
 - Per-target integration results / selector / evidence: UNVERIFIED
+- Thinking controls per target (documented level or range → harness selector → observed runtime value; missing/ignored/unverified choices and reasons): UNVERIFIED
 - Approved scope (exact model, weights, runtime, accelerators, paths, actions): NONE
 - Installation approval (quantization, scope, user's wording/time): NOT_REQUESTED
 - Approved plan revision / immutable manifest snapshot / SHA-256: NONE
@@ -60,7 +62,8 @@
 | Gate | Status | Evidence / next required action |
 | --- | --- | --- |
 | User chose a model (or explicitly preselected it) | UNVERIFIED | WAITING_FOR_MODEL_SELECTION when shortlist presented |
-| Coding harness targets selected | UNVERIFIED | WAITING_FOR_HARNESS_SELECTION if multiple targets exist and the set is unresolved |
+| User chose a quantization for that checkpoint | UNVERIFIED | WAITING_FOR_QUANT_SELECTION when asking which build to plan for |
+| Coding harness targets selected | UNVERIFIED | WAITING_FOR_HARNESS_SELECTION after quant selection if the target set is unresolved |
 | Installation plan for that checkpoint and quantization | UNVERIFIED | WAITING_FOR_INSTALL_APPROVAL when plan presented |
 | Scoped installation approval received | UNVERIFIED | Mark BLOCKED if required approval prevents progress. |
 | Safe weights and runtime installed | UNVERIFIED | |

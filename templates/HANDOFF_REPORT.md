@@ -6,9 +6,9 @@
      In the written report, fill the snapshot table below instead.
 - **Model:** [developer/checkpoint, original release date or uncertainty, installed compressed version]
 - **Context window:** [total and practical input shared by code, conversation and reply, tested windows and actual inputs, largest passing window, nearest rejection or verified limit, unresolved range]
-- **Maximum reply:** [per-response ceiling, including thinking and tool instructions]
+- **Maximum reply:** [shared configured ceiling; tested thinking levels and write outcome at each; any effective override, cutoff/recovery or unverified limit]
 - **Images:** [whether this setup accepts screenshots, and what happens if text-only]
-- **Thinking:** [Use LEVEL for everyday coding: checked result and time versus alternative. Active automatically or select HOW. If fixed/unsupported or provisional, say so.]
+- **Thinking:** [Available levels and how to switch; everyday recommendation and optional second level for a specific task, with evidence. State the active default and any missing controls.]
 - **Generation speed:** [measured output tokens/s and actual input lengths; ≥20 target result per tested length; coverage and slowdowns]
 - **Acceleration:** [active method and measured benefit over plain generation, or limitation]
 - **Practical limits:** [observed cold/warm wait, memory headroom or reliability issue]
@@ -23,11 +23,11 @@
 | Installed compressed version / precision | |
 | Selected app/edition or CLI, exact model-selector label or launch command, and status per target | |
 | Effective context window and tested usable input | [Compared windows and actual inputs, largest passing window, nearest rejection or verified limit and reason, unresolved range and blocker if applicable] |
-| Maximum response length, including thinking/tools | |
+| Maximum response length across selectable thinking levels | [Effective reply ceiling and % of final total context; usable-input:reply ratio, tested levels/overrides, largest correct uninterrupted response and actual input. Below 25%: link the measured advantage over the quarter-window trial, or label it an unverified fallback. Include acceptance cutoffs and recovery.] |
 | Image input (screenshots) and how the coding app declares it | |
-| Recommended everyday thinking level | [Level, measured reason, active default or exact manual selector; limitation if not comparable] |
+| Thinking levels and when to use them | [All selectable levels or range per harness; how to switch, any missing levels and why. Name one or two scenario recommendations with evidence, separately from the active default.] |
 | Measured speed / actual input length / ≥20 target | [Values and PASS / FAIL / UNVERIFIED per tested length; coverage and slowdowns] |
-| Acceleration active / off-vs-on benefit or why disabled | |
+| Inference engine in use and why | [Engine/build, active speed-up if any, measured coding result versus the tested baseline or reason only one engine was viable] |
 | Observed first useful action or completed-task time | |
 | Important memory/reliability limitations | |
 
